@@ -1,0 +1,257 @@
+.otp-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Left Pane — mirrors login */
+.otp-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.otp-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 60px;
+}
+
+.otp-form-container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+/* Step Indicator */
+.otp-step-indicator {
+    margin-bottom: 32px;
+    text-align: left;
+}
+
+.step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #888888;
+    letter-spacing: 0.5px;
+}
+
+.step-percent {
+    font-size: 11px;
+    font-weight: 600;
+    color: #888888;
+}
+
+.step-progress-bar {
+    width: 100%;
+    height: 5px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.otp-icon-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff5eb 0%, #fff0e0 100%);
+    border: 1px solid #ffecd2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+}
+
+.otp-form-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.otp-form-desc {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* OTP Input Group */
+.otp-input-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.otp-input {
+    width: 52px;
+    height: 56px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #333333;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    background-color: #ffffff;
+    caret-color: #ff5e00;
+}
+
+.otp-input:focus {
+    border-color: #ff5e00;
+    box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.otp-input.filled {
+    border-color: #ff5e00;
+    background-color: #fffaf5;
+}
+
+/* Verify Button */
+.otp-verify-btn {
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(255, 94, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.otp-verify-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 94, 0, 0.4);
+}
+
+/* Resend */
+.otp-resend {
+    margin-bottom: 28px;
+}
+
+.otp-timer {
+    font-size: 13px;
+    color: #888888;
+}
+
+.otp-timer strong {
+    color: #ff5e00;
+    font-weight: 700;
+}
+
+.otp-resend-btn {
+    background: none;
+    border: none;
+    color: #ff5e00;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s ease;
+    font-family: inherit;
+}
+
+.otp-resend-btn:hover {
+    opacity: 0.8;
+}
+
+/* Security Note */
+.otp-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #888888;
+    margin-bottom: 24px;
+    padding: 12px 20px;
+    background-color: #f9fafb;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+}
+
+/* Back Link */
+.otp-back-link {
+    margin-top: 8px;
+}
+
+.otp-back-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #666666;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.otp-back-link a:hover {
+    color: #ff5e00;
+}
+
+@media (max-width: 900px) {
+    .otp-screen {
+        flex-direction: column;
+    }
+
+    .otp-left,
+    .otp-right {
+        padding: 40px 24px;
+    }
+
+    .otp-left {
+        border-right: none;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .otp-input {
+        width: 44px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .otp-input-group {
+        gap: 8px;
+    }
+}
