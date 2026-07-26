@@ -1,0 +1,306 @@
+.pc-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Left Pane — matching brand standard */
+.pc-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.pc-right {
+    flex: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    background-color: #ffffff;
+}
+
+.pc-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+}
+
+/* Step Progress Indicator Header */
+.pc-step-indicator {
+    margin-bottom: 20px;
+}
+
+.pc-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.pc-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+}
+
+.pc-step-percent {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+}
+
+.pc-step-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.pc-step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Title & Description */
+.pc-form-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+}
+
+.pc-form-desc {
+    font-size: 13.5px;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Trophy Banner Graphic */
+.pc-trophy-banner {
+    background: linear-gradient(135deg, #fff7ef 0%, #fff0e6 100%);
+    border-radius: 20px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 0 1px rgba(255, 123, 0, 0.08);
+}
+
+.pc-trophy-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffaa44 0%, #ff5e00 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(255, 94, 0, 0.35);
+    border: 3px solid #ffffff;
+}
+
+.pc-sparkle-badge {
+    position: absolute;
+    top: 22px;
+    right: calc(50% - 38px);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #fef3c7;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Scholar Profile Summary Card */
+.pc-profile-card {
+    border: 1.5px solid #edf2f7;
+    border-radius: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.pc-profile-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+.pc-profile-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #222222;
+    margin-bottom: 4px;
+}
+
+.pc-profile-sub {
+    font-size: 12px;
+    color: #666666;
+    margin-bottom: 14px;
+}
+
+/* Subject Tags */
+.pc-subject-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.pc-tag {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+/* 3 Metrics Row */
+.pc-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.pc-metric-pill {
+    background-color: #f9fafb;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.pc-metric-lbl {
+    font-size: 10px;
+    color: #888888;
+    font-weight: 500;
+}
+
+.pc-metric-val {
+    font-size: 12px;
+    color: #222222;
+    font-weight: 700;
+}
+
+/* Baseline Assessment Banner */
+.pc-baseline-banner {
+    background-color: #3b3734;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.pc-baseline-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255, 170, 68, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pc-baseline-content {
+    flex: 1;
+}
+
+.pc-baseline-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.pc-baseline-sub {
+    font-size: 11px;
+    color: #a19b95;
+    line-height: 1.3;
+}
+
+.pc-baseline-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Button */
+.pc-enter-btn {
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(135deg, #ffaa44 0%, #ff5e00 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 94, 0, 0.3);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pc-enter-btn:hover {
+    background: linear-gradient(135deg, #ff9f2f 0%, #ff4d00 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(255, 94, 0, 0.4);
+}
+
+.pc-enter-btn .arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.pc-enter-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .pc-screen {
+        flex-direction: column;
+    }
+    .pc-left {
+        display: none;
+    }
+    .pc-right {
+        padding: 24px 20px;
+    }
+}

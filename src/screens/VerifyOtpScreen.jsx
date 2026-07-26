@@ -154,7 +154,7 @@ const VerifyOtpScreen = () => {
                     <button
                         type="button"
                         className="otp-verify-btn"
-                        onClick={() => alert('OTP Verified! Redirecting to dashboard...')}
+                        onClick={() => window.location.hash = '#identity-verification'}
                     >
                         Verify &amp; continue <span className="arrow">→</span>
                     </button>

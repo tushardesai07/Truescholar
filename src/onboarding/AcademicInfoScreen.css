@@ -1,0 +1,315 @@
+.ai-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Left Pane — matching brand standard */
+.ai-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.ai-right {
+    flex: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    background-color: #ffffff;
+}
+
+.ai-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+}
+
+/* Step Progress Indicator Header */
+.ai-step-indicator {
+    margin-bottom: 20px;
+}
+
+.ai-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.ai-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+}
+
+.ai-step-percent {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+}
+
+.ai-step-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ai-step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Title & Description */
+.ai-form-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+}
+
+.ai-form-desc {
+    font-size: 13.5px;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Form Body */
+.ai-form-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.ai-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ai-field-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.ai-field-group.full-width {
+    width: 100%;
+}
+
+.ai-form-row .ai-field-group {
+    margin-bottom: 0;
+}
+
+.ai-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.ai-field-sub {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Select Control */
+.ai-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.ai-select {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0 34px 0 14px;
+    font-size: 13.5px;
+    color: #333333;
+    background-color: #ffffff;
+    appearance: none;
+    outline: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.ai-select:focus {
+    border-color: #ff5e00;
+    box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.1);
+}
+
+.ai-select-arrow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+}
+
+/* Input Control */
+.ai-input-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.ai-input-prefix {
+    position: absolute;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #888888;
+    pointer-events: none;
+}
+
+.ai-input-prefix.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-input {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    color: #333333;
+    background-color: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.ai-input.with-prefix {
+    padding-left: 36px;
+}
+
+.ai-input:focus {
+    border-color: #ff5e00;
+    box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.1);
+}
+
+/* Date input styling cleanup */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+/* Tip Callout Box */
+.ai-tip-box {
+    background-color: #fffdf0;
+    border: 1px solid #fef3c7;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 4px;
+    margin-bottom: 24px;
+}
+
+.ai-tip-text {
+    font-size: 11.5px;
+    color: #78350f;
+    line-height: 1.45;
+}
+
+.ai-tip-text strong {
+    font-weight: 700;
+    color: #78350f;
+}
+
+/* Navigation Buttons Row */
+.ai-button-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-back-button {
+    background: transparent;
+    border: none;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ai-back-button:hover {
+    color: #111111;
+}
+
+.ai-continue-button {
+    background: linear-gradient(135deg, #ffaa44 0%, #ff5e00 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 94, 0, 0.25);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-continue-button:hover {
+    background: linear-gradient(135deg, #ff9f2f 0%, #ff4d00 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255, 94, 0, 0.35);
+}
+
+.ai-continue-button .arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.ai-continue-button:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .ai-screen {
+        flex-direction: column;
+    }
+    .ai-left {
+        display: none;
+    }
+    .ai-right {
+        padding: 24px 20px;
+    }
+}

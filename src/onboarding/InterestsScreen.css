@@ -1,0 +1,276 @@
+.int-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Left Pane — matching brand standard */
+.int-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.int-right {
+    flex: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    background-color: #ffffff;
+}
+
+.int-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+}
+
+/* Step Progress Indicator Header */
+.int-step-indicator {
+    margin-bottom: 24px;
+}
+
+.int-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.int-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+}
+
+.int-step-percent {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+}
+
+.int-step-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.int-step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Title & Description */
+.int-form-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+}
+
+.int-form-desc {
+    font-size: 13.5px;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Interests Grid (3 Columns) */
+.int-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.int-card {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 92px;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.int-card:hover {
+    border-color: #ffb888;
+    transform: translateY(-1px);
+}
+
+.int-card.selected {
+    border: 2px solid #ff5e00;
+    background-color: #fff9f5;
+    box-shadow: 0 4px 16px rgba(255, 94, 0, 0.12);
+}
+
+.int-card-check-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #fff0e6;
+    border: 1px solid #ff5e00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.int-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+}
+
+.int-card.selected .int-card-icon {
+    background-color: #ff5e00;
+    color: #ffffff;
+}
+
+.int-card-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #222222;
+    line-height: 1.2;
+}
+
+/* Status & Select All Row */
+.int-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.int-status-text {
+    font-size: 12px;
+    color: #666666;
+}
+
+.int-select-all-btn {
+    background: none;
+    border: none;
+    color: #ff5e00;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.int-select-all-btn:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Navigation Buttons Row */
+.int-button-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.int-back-button {
+    background: transparent;
+    border: none;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.int-back-button:hover {
+    color: #111111;
+}
+
+.int-continue-button {
+    background: linear-gradient(135deg, #ffaa44 0%, #ff5e00 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 94, 0, 0.25);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.int-continue-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ff9f2f 0%, #ff4d00 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255, 94, 0, 0.35);
+}
+
+.int-continue-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.int-continue-button .arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.int-continue-button:hover:not(:disabled) .arrow {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .int-screen {
+        flex-direction: column;
+    }
+    .int-left {
+        display: none;
+    }
+    .int-right {
+        padding: 24px 20px;
+    }
+    .int-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

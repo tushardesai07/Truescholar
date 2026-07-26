@@ -1,0 +1,263 @@
+.ac-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Left Pane — matching Login/Register/OTP/ID */
+.ac-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.ac-right {
+    flex: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    background-color: #ffffff;
+}
+
+.ac-form-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+}
+
+/* Step Indicator Header */
+.ac-step-indicator {
+    margin-bottom: 24px;
+}
+
+.ac-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.ac-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+}
+
+.ac-step-percent {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+}
+
+.ac-step-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ac-step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Title & Subtitle */
+.ac-form-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+}
+
+.ac-form-desc {
+    font-size: 13.5px;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 32px;
+}
+
+/* Trophy Badge Graphic */
+.ac-badge-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16px 0 36px 0;
+}
+
+.ac-badge-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ac-trophy-circle {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffbe76 0%, #ff5e00 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 36px rgba(255, 94, 0, 0.35);
+    border: 4px solid #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.ac-badge-card:hover .ac-trophy-circle {
+    transform: scale(1.05);
+}
+
+.ac-sparkle-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #fffbeb;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ac-check-badge {
+    position: absolute;
+    bottom: -2px;
+    left: -2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #00c853;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Verification Summary Box */
+.ac-summary-box {
+    border: 1.5px solid #edf2f7;
+    border-radius: 16px;
+    padding: 18px 20px;
+    background-color: #fafbfc;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ac-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.ac-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #444444;
+    font-weight: 500;
+}
+
+.ac-summary-left span {
+    font-size: 13px;
+    color: #333333;
+    font-weight: 500;
+}
+
+.ac-summary-right {
+    color: #555555;
+    font-weight: 600;
+    font-size: 12.5px;
+}
+
+/* Action Button */
+.ac-continue-btn {
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(135deg, #ffaa44 0%, #ff5e00 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 94, 0, 0.3);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.ac-continue-btn:hover {
+    background: linear-gradient(135deg, #ff9f2f 0%, #ff4d00 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(255, 94, 0, 0.4);
+}
+
+.ac-continue-btn .arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.ac-continue-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Skip Link */
+.ac-skip-container {
+    text-align: center;
+}
+
+.ac-skip-button {
+    background: none;
+    border: none;
+    color: #666666;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 6px 12px;
+}
+
+.ac-skip-button:hover {
+    color: #222222;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .ac-screen {
+        flex-direction: column;
+    }
+    .ac-left {
+        display: none;
+    }
+    .ac-right {
+        padding: 24px 20px;
+    }
+}

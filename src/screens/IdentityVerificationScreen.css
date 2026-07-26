@@ -1,0 +1,570 @@
+.id-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Left Pane — matching Login/Register/OTP */
+.id-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.id-right {
+    flex: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    background-color: #ffffff;
+}
+
+.id-form-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+}
+
+/* Step Indicator */
+.id-step-indicator {
+    margin-bottom: 24px;
+}
+
+.id-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.id-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+}
+
+.id-step-percent {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+}
+
+.id-step-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.id-step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Titles */
+.id-form-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    letter-spacing: -0.6px;
+    line-height: 1.25;
+}
+
+.id-form-desc {
+    font-size: 13.5px;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+/* Choose Your ID Grid */
+.id-section {
+    margin-bottom: 18px;
+}
+
+.id-label-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.id-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.id-type-card {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #ffffff;
+    user-select: none;
+}
+
+.id-type-card:hover {
+    border-color: #ffb888;
+    transform: translateY(-1px);
+}
+
+.id-type-card.active {
+    border-color: #ff5e00;
+    background-color: #fff9f5;
+    box-shadow: 0 4px 14px rgba(255, 94, 0, 0.08);
+}
+
+.id-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.id-card-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.id-type-card.active .id-card-icon-box {
+    background-color: #fff0e6;
+}
+
+.id-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222222;
+    line-height: 1.2;
+}
+
+.id-card-sub {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 3px;
+}
+
+/* Form Input Field */
+.id-input-field-group {
+    margin-bottom: 18px;
+}
+
+.id-field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.id-text-input {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: #333333;
+    transition: all 0.2s ease;
+    outline: none;
+    background-color: #fafafa;
+    box-sizing: border-box;
+}
+
+.id-text-input:focus {
+    border-color: #ff5e00;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.1);
+}
+
+.id-field-help {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Upload Dropzone */
+.id-upload-area {
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    background-color: #fafafa;
+    transition: all 0.2s ease;
+    margin-bottom: 20px;
+}
+
+.id-upload-area:hover,
+.id-upload-area.dragging {
+    border-color: #ff5e00;
+    background-color: #fffaf5;
+}
+
+.id-upload-area.has-file {
+    border-style: solid;
+    border-color: #10b981;
+    background-color: #f0fdf4;
+}
+
+.id-upload-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.id-upload-text-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.id-upload-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.id-upload-desc {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 2px;
+}
+
+/* Liveness Selfie Area */
+.id-liveness-wrapper {
+    margin-bottom: 20px;
+}
+
+.id-liveness-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.id-liveness-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.id-required-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: #666666;
+    background-color: #f1f3f5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.id-camera-box {
+    background: linear-gradient(180deg, #444444 0%, #2f2f2f 100%);
+    border-radius: 16px;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.id-camera-viewport-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transition: filter 0.3s ease;
+}
+
+.id-camera-viewport-content.captured {
+    filter: brightness(1.1);
+}
+
+.id-face-target-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.id-camera-controls {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+}
+
+.id-position-pill {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.id-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.id-dot.green {
+    background-color: #00c853;
+}
+
+.id-dot.green-pulse {
+    background-color: #00c853;
+    box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7);
+    animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(0, 200, 83, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 200, 83, 0);
+    }
+}
+
+.id-capture-btn {
+    background-color: #ffffff;
+    color: #222222;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.id-capture-btn:hover {
+    background-color: #f8f8f8;
+    transform: scale(1.03);
+}
+
+/* Why We Verify Box */
+.id-why-verify {
+    background-color: #fff9f5;
+    border: 1px solid #ffe6d0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.id-why-verify-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.id-why-verify-text {
+    font-size: 11.5px;
+    color: #666666;
+    line-height: 1.45;
+}
+
+.id-why-verify-text strong {
+    color: #333333;
+    font-weight: 700;
+}
+
+/* Navigation Buttons Row */
+.id-button-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.id-back-button {
+    background: transparent;
+    border: none;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: color 0.2s;
+}
+
+.id-back-button:hover {
+    color: #111111;
+}
+
+.id-finish-button {
+    background: linear-gradient(135deg, #ffba66 0%, #ff6b2b 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 107, 43, 0.25);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.id-finish-button:hover {
+    background: linear-gradient(135deg, #ffae4d 0%, #ff5b17 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255, 107, 43, 0.35);
+}
+
+.id-finish-button .arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.id-finish-button:hover .arrow {
+    transform: translateX(3px);
+}
+
+/* DigiLocker Footer */
+.id-digilocker-footer {
+    font-size: 11px;
+    color: #888888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+/* Success Modal overlay */
+.id-success-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.id-success-card {
+    background: white;
+    padding: 32px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.id-success-icon {
+    width: 50px;
+    height: 50px;
+    background: #00c853;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.id-success-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.id-success-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.id-success-card button {
+    background: #ff5e00;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Responsive breakpoint */
+@media (max-width: 900px) {
+    .id-screen {
+        flex-direction: column;
+    }
+    .id-left {
+        display: none;
+    }
+    .id-right {
+        padding: 24px 20px;
+    }
+}

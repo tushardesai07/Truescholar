@@ -1,0 +1,248 @@
+.welcome-screen {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Left Pane — matching brand standard */
+.welcome-left {
+    flex: 1;
+    background: radial-gradient(circle at top left, rgba(255, 123, 0, 0.05), transparent 60%);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Right Pane */
+.welcome-right {
+    flex: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    background-color: #ffffff;
+}
+
+.welcome-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+}
+
+/* Step Progress Indicator Header */
+.welcome-step-indicator {
+    margin-bottom: 24px;
+}
+
+.welcome-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.welcome-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.6px;
+}
+
+.welcome-step-percent {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+}
+
+.welcome-step-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.welcome-step-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Title & Description */
+.welcome-form-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+}
+
+.welcome-form-desc {
+    font-size: 13.5px;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+/* Step Cards List */
+.welcome-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.welcome-step-card {
+    border: 1.5px solid #edf2f7;
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+
+.welcome-step-card:hover {
+    border-color: #ffccaa;
+    box-shadow: 0 4px 14px rgba(255, 94, 0, 0.06);
+    transform: translateY(-1px);
+}
+
+.welcome-step-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #fff0e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.welcome-step-content {
+    flex: 1;
+}
+
+.welcome-step-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 2px;
+}
+
+.welcome-step-sub {
+    font-size: 11.5px;
+    color: #777777;
+    line-height: 1.35;
+}
+
+.welcome-step-num {
+    font-size: 14px;
+    font-weight: 600;
+    color: #cccccc;
+    font-family: inherit;
+}
+
+/* Founder's Gift Box */
+.welcome-founders-gift {
+    background: linear-gradient(135deg, #4f4640 0%, #3a332d 100%);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(58, 51, 45, 0.15);
+}
+
+.founders-gift-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.founders-gift-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.founders-gift-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.founders-gift-sub {
+    font-size: 11.5px;
+    color: #d6cfc7;
+    line-height: 1.4;
+}
+
+/* Primary Button */
+.welcome-lets-go-btn {
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(135deg, #ffaa44 0%, #ff5e00 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 94, 0, 0.3);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.welcome-lets-go-btn:hover {
+    background: linear-gradient(135deg, #ff9f2f 0%, #ff4d00 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(255, 94, 0, 0.4);
+}
+
+.welcome-lets-go-btn .arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.welcome-lets-go-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Privacy Note Footer */
+.welcome-privacy-note {
+    font-size: 11px;
+    color: #888888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .welcome-screen {
+        flex-direction: column;
+    }
+    .welcome-left {
+        display: none;
+    }
+    .welcome-right {
+        padding: 24px 20px;
+    }
+}
