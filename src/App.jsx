@@ -26,18 +26,119 @@ import SettingNotificationScreen from './setting/SettingNotificationScreen';
 import SettingSecurityScreen from './setting/SettingSecurityScreen';
 import SettingPayoutsScreen from './setting/SettingPayoutsScreen';
 import SettingPreferencesScreen from './setting/SettingPreferencesScreen';
+import AdminLoginScreen from './admin/AdminLoginScreen';
+import AdminDashboardScreen from './admin/AdminDashboardScreen';
+import AdminStudentsScreen from './admin/AdminStudentsScreen';
+import AdminVerificationsScreen from './admin/AdminVerificationsScreen';
+import AdminAssessmentsScreen from './admin/AdminAssessmentsScreen';
+import AdminQuestionBankScreen from './admin/AdminQuestionBankScreen';
+import AdminLiveMonitoringScreen from './admin/AdminLiveMonitoringScreen';
+import AdminLeaderboardScreen from './admin/AdminLeaderboardScreen';
 import './App.css';
 
 function App() {
   const [currentHash, setCurrentHash] = useState(window.location.hash);
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onLocationChange = () => {
       setCurrentHash(window.location.hash);
+      setCurrentPath(window.location.pathname);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
+
+  const cleanPath = currentPath.toLowerCase().replace(/\/$/, '');
+
+  // Hash-based admin routing overrides
+  if (currentHash === '#admin-dashboard') {
+    return <AdminDashboardScreen />;
+  }
+
+  if (currentHash === '#admin-students') {
+    return <AdminStudentsScreen />;
+  }
+
+  if (currentHash === '#admin-verifications') {
+    return <AdminVerificationsScreen />;
+  }
+
+  if (currentHash === '#admin-assessments') {
+    return <AdminAssessmentsScreen />;
+  }
+
+  if (currentHash === '#admin-question-bank') {
+    return <AdminQuestionBankScreen />;
+  }
+
+  if (currentHash === '#admin-live-monitoring') {
+    return <AdminLiveMonitoringScreen />;
+  }
+
+  if (currentHash === '#admin-leaderboards') {
+    return <AdminLeaderboardScreen />;
+  }
+
+  if (currentHash === '#admin' || currentHash === '#admin-login') {
+    return <AdminLoginScreen />;
+  }
+
+  // Admin path-based routes
+  if (cleanPath === '/admin/dashboard' || cleanPath === '/admin-dashboard') {
+    return <AdminDashboardScreen />;
+  }
+
+  if (cleanPath === '/admin/students' || cleanPath === '/admin-students') {
+    return <AdminStudentsScreen />;
+  }
+
+  if (cleanPath === '/admin/verifications' || cleanPath === '/admin-verifications') {
+    return <AdminVerificationsScreen />;
+  }
+
+  if (cleanPath === '/admin/assessments' || cleanPath === '/admin-assessments') {
+    return <AdminAssessmentsScreen />;
+  }
+
+  if (cleanPath === '/admin/question-bank' || cleanPath === '/admin-question-bank') {
+    return <AdminQuestionBankScreen />;
+  }
+
+  if (cleanPath === '/admin/live-monitoring' || cleanPath === '/admin-live-monitoring') {
+    return <AdminLiveMonitoringScreen />;
+  }
+
+  if (cleanPath === '/admin/leaderboards' || cleanPath === '/admin-leaderboards') {
+    return <AdminLeaderboardScreen />;
+  }
+
+  if (cleanPath === '/admin' || cleanPath === '/admin/login' || cleanPath === '/admin-login') {
+    return <AdminLoginScreen />;
+  }
+
+  // Check path-based routes
+  if (cleanPath === '/olympic-metric' || cleanPath === '/olympicmetric' || cleanPath === '/olympic') {
+    return <OlympicMetric />;
+  }
+
+  if (cleanPath === '/login') return <LoginScreen />;
+  if (cleanPath === '/register') return <RegisterScreen />;
+  if (cleanPath === '/dashboard' || cleanPath === '/student-dashboard') return <StudentDashboard />;
+  if (cleanPath === '/assessments') return <AssessmentsScreen />;
+  if (cleanPath === '/results') return <ResultsScreen />;
+  if (cleanPath === '/leaderboard') return <LeaderboardScreen />;
+  if (cleanPath === '/scholarships') return <ScholarshipsScreen />;
+  if (cleanPath === '/certificates') return <CertificatesScreen />;
+  if (cleanPath === '/achievements') return <AchievementsScreen />;
+  if (cleanPath === '/notifications') return <NotificationsScreen />;
+  if (cleanPath === '/profile') return <ProfileScreen />;
+  if (cleanPath === '/settings') return <SettingsScreen />;
+  if (cleanPath === '/help') return <HelpSupportScreen />;
 
   // Simple routing based on hash
   if (currentHash === '#login') {
@@ -92,11 +193,11 @@ function App() {
     return <ResultsScreen />;
   }
 
-  if (currentHash === '#leaderboard') {
+  if (currentHash === '#student-leaderboard') {
     return <LeaderboardScreen />;
   }
 
-  if (currentHash === '#scholarships') {
+  if (currentHash === '#student-scholarships') {
     return <ScholarshipsScreen />;
   }
 
@@ -144,11 +245,31 @@ function App() {
     return <StudentDashboard />;
   }
 
-  if (currentHash === '#olympic-metric') {
+  if (currentHash === '#admin' || currentHash === '#admin-login') {
+    return <AdminLoginScreen />;
+  }
+
+  if (currentHash === '#admin-dashboard') {
+    return <AdminDashboardScreen />;
+  }
+
+  if (currentHash === '#olympic-metric' || currentHash === '#olympicmetric' || currentHash === '#olympic') {
     return <OlympicMetric />;
   }
 
-  return <StudentDashboard />;
+  // Anchor sections on OlympicMetric screen
+  if (
+    currentHash === '#how-it-works' ||
+    currentHash === '#scholarships' ||
+    currentHash === '#leaderboard' ||
+    currentHash === '#features' ||
+    currentHash === '#faq'
+  ) {
+    return <OlympicMetric />;
+  }
+
+  // Default to OlympicMetric screen when visiting root URL /
+  return <OlympicMetric />;
 }
 
 export default App;

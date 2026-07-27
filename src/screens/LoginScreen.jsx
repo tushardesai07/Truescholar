@@ -1,8 +1,65 @@
 import React, { useState } from 'react';
+import { login } from '../lib/api';
 import './LoginScreen.css';
 
 const LoginScreen = () => {
+    const [emailOrPhone, setEmailOrPhone] = useState('');
+    const [password, setPassword] = useState('');
+    const [rememberMe, setRememberMe] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState('');
+
+    const handleLoginSubmit = async (e) => {
+        e.preventDefault();
+        if (!emailOrPhone || !password) {
+            setErrorMsg('Please enter both username and password.');
+            return;
+        }
+        setLoading(true);
+        setErrorMsg('');
+
+        // ── BYPASS LOGIN ──────────────────────────────────────────
+        if (
+            emailOrPhone.trim().toLowerCase() === 'tushardesai1403@gmail.com' &&
+            password === '123'
+        ) {
+            localStorage.setItem('ts_user_id', 'bypass_user_001');
+            localStorage.setItem('ts_session_token', 'bypass_session_token_2026');
+            localStorage.setItem('ts_user_name', 'Tushar Desai');
+            localStorage.setItem('ts_user_email', 'tushardesai1403@gmail.com');
+            localStorage.setItem('ts_bypass_mode', '1');
+            localStorage.setItem('ts_otp_purpose', 'login');
+            setLoading(false);
+            window.location.hash = '#verify-otp';
+            return;
+        }
+        // ─────────────────────────────────────────────────────────
+
+        try {
+            const data = await login({
+                email_or_phone: emailOrPhone,
+                password: password,
+                remember_me: rememberMe
+            });
+            
+            if (data.success) {
+                // Save user details to localStorage for Verification flow
+                localStorage.setItem('ts_user_id', data.user_id);
+                localStorage.setItem('ts_session_token', data.session_token);
+                // Also store a marker for resending OTP purpose
+                localStorage.setItem('ts_otp_purpose', 'login');
+                
+                // Navigate to Verify OTP screen
+                window.location.hash = '#verify-otp';
+            }
+        } catch (err) {
+            setErrorMsg(err.message || 'Login failed. Please check credentials.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <div className="login-screen">
             {/* Decorative Particles for left side */}
@@ -65,7 +122,6 @@ const LoginScreen = () => {
                 </div>
             </div>
 
-
             {/* RIGHT PANE */}
             <div className="login-right">
                 <div className="login-form-container">
@@ -76,7 +132,8 @@ const LoginScreen = () => {
                         Sign in to track your rank, take new assessments, and claim scholarships.
                     </p>
 
-                    <form className="login-form" onSubmit={(e) => { e.preventDefault(); window.location.hash = '#verify-otp'; }}>
+                    <form className="login-form" onSubmit={handleLoginSubmit}>
+                        {errorMsg && <div className="login-error-message" style={{ color: '#ef4444', background: '#fef2f2', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px', fontWeight: '600', border: '1.5px solid #fca5a5' }}>{errorMsg}</div>}
 
                         <div className="form-group">
                             <label>Email or phone</label>
@@ -87,7 +144,13 @@ const LoginScreen = () => {
                                         <polyline points="22,6 12,13 2,6" />
                                     </svg>
                                 </span>
-                                <input type="text" placeholder="you@school.edu.in" />
+                                <input
+                                    type="text"
+                                    placeholder="you@school.edu.in"
+                                    value={emailOrPhone}
+                                    onChange={(e) => setEmailOrPhone(e.target.value)}
+                                    required
+                                />
                             </div>
                         </div>
 
@@ -100,11 +163,22 @@ const LoginScreen = () => {
                                         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                                     </svg>
                                 </span>
-                                <input type={showPassword ? 'text' : 'password'} placeholder="••••••••••••" />
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    placeholder="••••••••••••"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
                             </div>
                             <div className="form-extras">
                                 <label className="checkbox-label">
-                                    <input type="checkbox" className="hidden-checkbox" />
+                                    <input
+                                        type="checkbox"
+                                        className="hidden-checkbox"
+                                        checked={rememberMe}
+                                        onChange={(e) => setRememberMe(e.target.checked)}
+                                    />
                                     <span className="custom-checkbox"></span>
                                     Keep me signed in
                                 </label>
@@ -125,8 +199,8 @@ const LoginScreen = () => {
                             </div>
                         </div>
 
-                        <button type="submit" className="login-submit-btn">
-                            Sign in <span className="arrow">→</span>
+                        <button type="submit" className="login-submit-btn" disabled={loading}>
+                            {loading ? 'Signing in...' : 'Sign in'} <span className="arrow">→</span>
                         </button>
 
                         <a href="#" className="forgot-password">Forgot password?</a>

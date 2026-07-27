@@ -1,10 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { verifyOtp, resendOtp } from '../lib/api';
 import './VerifyOtpScreen.css';
 
 const VerifyOtpScreen = () => {
     const [otp, setOtp] = useState(['', '', '', '', '', '']);
     const [timer, setTimer] = useState(30);
+    const [loading, setLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState('');
+    const [successMsg, setSuccessMsg] = useState('');
     const inputRefs = useRef([]);
+
+    const userId = localStorage.getItem('ts_user_id');
+    const purpose = localStorage.getItem('ts_otp_purpose') || 'signup';
 
     useEffect(() => {
         inputRefs.current[0]?.focus();
@@ -43,6 +50,73 @@ const VerifyOtpScreen = () => {
         setOtp(newOtp);
         const nextIndex = Math.min(pasted.length, 5);
         inputRefs.current[nextIndex]?.focus();
+    };
+
+    const handleVerify = async () => {
+        // ── BYPASS MODE: accept any OTP immediately ──────────────
+        if (localStorage.getItem('ts_bypass_mode') === '1') {
+            setSuccessMsg('OTP verified successfully!');
+            setLoading(false);
+            setTimeout(() => {
+                window.location.hash = '#identity-verification';
+            }, 700);
+            return;
+        }
+        // ─────────────────────────────────────────────────────────
+
+        const otpCode = otp.join('');
+        if (otpCode.length !== 6) {
+            setErrorMsg('Please enter all 6 digits of the OTP.');
+            return;
+        }
+        if (!userId) {
+            setErrorMsg('Session expired. Please register or login again.');
+            return;
+        }
+        setLoading(true);
+        setErrorMsg('');
+        setSuccessMsg('');
+
+        try {
+            const data = await verifyOtp({
+                user_id: parseInt(userId),
+                otp_code: otpCode,
+                purpose: purpose
+            });
+
+            if (data.success) {
+                setSuccessMsg('OTP verified successfully!');
+                setTimeout(() => {
+                    // Navigate to identity verification or student dashboard
+                    window.location.hash = '#identity-verification';
+                }, 1000);
+            }
+        } catch (err) {
+            setErrorMsg(err.message || 'OTP verification failed. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleResend = async () => {
+        if (!userId) {
+            setErrorMsg('Session expired. Please register or login again.');
+            return;
+        }
+        setErrorMsg('');
+        setSuccessMsg('');
+        try {
+            const data = await resendOtp({
+                user_id: parseInt(userId),
+                purpose: purpose
+            });
+            if (data.success) {
+                setSuccessMsg('A new OTP has been sent.');
+                setTimer(30); // reset cooldown
+            }
+        } catch (err) {
+            setErrorMsg(err.message || 'Failed to resend OTP.');
+        }
     };
 
     return (
@@ -135,6 +209,9 @@ const VerifyOtpScreen = () => {
                         We've sent a 6-digit verification code to your registered email &amp; phone. Enter it below to continue.
                     </p>
 
+                    {errorMsg && <div className="otp-error-message" style={{ color: '#ef4444', background: '#fef2f2', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px', fontWeight: '600', border: '1.5px solid #fca5a5' }}>{errorMsg}</div>}
+                    {successMsg && <div className="otp-success-message" style={{ color: '#16a34a', background: '#f0fdf4', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px', fontWeight: '600', border: '1.5px solid #bbf7d0' }}>{successMsg}</div>}
+
                     <div className="otp-input-group" onPaste={handlePaste}>
                         {otp.map((digit, index) => (
                             <input
@@ -154,16 +231,17 @@ const VerifyOtpScreen = () => {
                     <button
                         type="button"
                         className="otp-verify-btn"
-                        onClick={() => window.location.hash = '#identity-verification'}
+                        onClick={handleVerify}
+                        disabled={loading}
                     >
-                        Verify &amp; continue <span className="arrow">→</span>
+                        {loading ? 'Verifying...' : 'Verify & continue'} <span className="arrow">→</span>
                     </button>
 
                     <div className="otp-resend">
                         {timer > 0 ? (
                             <span className="otp-timer">Resend code in <strong>00:{timer.toString().padStart(2, '0')}</strong></span>
                         ) : (
-                            <button className="otp-resend-btn" onClick={() => setTimer(30)}>
+                            <button className="otp-resend-btn" onClick={handleResend}>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                     <polyline points="23 4 23 10 17 10" />
                                     <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />

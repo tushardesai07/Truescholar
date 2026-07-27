@@ -1,8 +1,48 @@
 import React, { useState } from 'react';
+import { register } from '../lib/api';
 import './RegisterScreen.css';
 
 const RegisterScreen = () => {
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [email, setEmail] = useState('');
+    const [phone, setPhone] = useState('');
+    const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState('');
+
+    const handleRegisterSubmit = async (e) => {
+        e.preventDefault();
+        if (!firstName || !lastName || !email || !password) {
+            setErrorMsg('Please fill in all required fields.');
+            return;
+        }
+        setLoading(true);
+        setErrorMsg('');
+        try {
+            const data = await register({
+                first_name: firstName,
+                last_name: lastName,
+                email: email,
+                phone: phone,
+                password: password
+            });
+
+            if (data.success) {
+                // Store user_id and purpose for VerifyOtpScreen
+                localStorage.setItem('ts_user_id', data.user_id);
+                localStorage.setItem('ts_otp_purpose', 'signup');
+                
+                // Navigate to Verify OTP screen
+                window.location.hash = '#verify-otp';
+            }
+        } catch (err) {
+            setErrorMsg(err.message || 'Registration failed. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div className="register-screen">
@@ -76,7 +116,8 @@ const RegisterScreen = () => {
                         Free, forever. Identity-verified. No subscription, no paywall — ever.
                     </p>
 
-                    <form className="register-form" onSubmit={(e) => e.preventDefault()}>
+                    <form className="register-form" onSubmit={handleRegisterSubmit}>
+                        {errorMsg && <div className="register-error-message" style={{ color: '#ef4444', background: '#fef2f2', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px', fontWeight: '600', border: '1.5px solid #fca5a5' }}>{errorMsg}</div>}
 
                         {/* Name Row */}
                         <div className="form-row">
@@ -89,13 +130,26 @@ const RegisterScreen = () => {
                                             <circle cx="12" cy="7" r="4" />
                                         </svg>
                                     </span>
-                                    <input type="text" placeholder="Aarav" />
+                                    <input
+                                        type="text"
+                                        placeholder="Aarav"
+                                        value={firstName}
+                                        onChange={(e) => setFirstName(e.target.value)}
+                                        required
+                                    />
                                 </div>
                             </div>
                             <div className="form-group">
                                 <label>Last name</label>
                                 <div className="input-wrapper">
-                                    <input type="text" placeholder="Mehta" className="no-icon-input" />
+                                    <input
+                                        type="text"
+                                        placeholder="Mehta"
+                                        className="no-icon-input"
+                                        value={lastName}
+                                        onChange={(e) => setLastName(e.target.value)}
+                                        required
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -110,7 +164,13 @@ const RegisterScreen = () => {
                                         <polyline points="22,6 12,13 2,6" />
                                     </svg>
                                 </span>
-                                <input type="email" placeholder="you@school.edu.in" />
+                                <input
+                                    type="email"
+                                    placeholder="you@school.edu.in"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                />
                             </div>
                         </div>
 
@@ -123,7 +183,12 @@ const RegisterScreen = () => {
                                         <path d="M15.05 5A5 5 0 0119 8.95M15.05 1A9 9 0 0123 8.94M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
                                     </svg>
                                 </span>
-                                <input type="tel" placeholder="+91 98xxx xxxxx" />
+                                <input
+                                    type="tel"
+                                    placeholder="+91 98xxx xxxxx"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                />
                             </div>
                         </div>
 
@@ -137,7 +202,13 @@ const RegisterScreen = () => {
                                         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                                     </svg>
                                 </span>
-                                <input type={showPassword ? 'text' : 'password'} placeholder="At least 8 characters" />
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    placeholder="At least 8 characters"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
                                 <span className="input-icon-right" onClick={() => setShowPassword(!showPassword)}>
                                     {showPassword ? (
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -160,8 +231,8 @@ const RegisterScreen = () => {
                         </p>
 
                         {/* Submit */}
-                        <button type="submit" className="register-submit-btn">
-                            Create account <span className="arrow">→</span>
+                        <button type="submit" className="register-submit-btn" disabled={loading}>
+                            {loading ? 'Creating Account...' : 'Create account'} <span className="arrow">→</span>
                         </button>
 
                         {/* Benefits */}

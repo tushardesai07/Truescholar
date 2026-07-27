@@ -24,7 +24,13 @@ const StudentSidebar = ({ activeTab = 'dashboard', onSelectTab }) => {
         if (onSelectTab) {
             onSelectTab(id);
         }
-        window.location.hash = `#${id}`;
+        if (id === 'leaderboard') {
+            window.location.hash = '#student-leaderboard';
+        } else if (id === 'scholarships') {
+            window.location.hash = '#student-scholarships';
+        } else {
+            window.location.hash = `#${id}`;
+        }
     };
 
     return (
