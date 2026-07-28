@@ -2,6 +2,11 @@ import React from 'react';
 import './AdminSidebar.css';
 
 const AdminSidebar = ({ activeTab = 'dashboard', onSelectTab }) => {
+    // Read the logged-in admin email from localStorage (set on login)
+    const adminEmail = localStorage.getItem('ts_admin_email') || 'admin@atlantechglobal.com';
+    // Derive initials from the email prefix (e.g. "admin" → "AD")
+    const emailPrefix = adminEmail.split('@')[0];
+    const initials = emailPrefix.slice(0, 2).toUpperCase();
     const handleNavClick = (tabId) => {
         if (onSelectTab) {
             onSelectTab(tabId);
@@ -21,6 +26,22 @@ const AdminSidebar = ({ activeTab = 'dashboard', onSelectTab }) => {
             window.location.href = '/admin/live-monitoring#admin-live-monitoring';
         } else if (tabId === 'leaderboards') {
             window.location.href = '/admin/leaderboards#admin-leaderboards';
+        } else if (tabId === 'scholarships') {
+            window.location.href = '/admin/scholarships#admin-scholarships';
+        } else if (tabId === 'certificates') {
+            window.location.href = '/admin/certificates#admin-certificates';
+        } else if (tabId === 'sponsors') {
+            window.location.href = '/admin/sponsors#admin-sponsors';
+        } else if (tabId === 'reports') {
+            window.location.href = '/admin/reports#admin-reports';
+        } else if (tabId === 'analytics') {
+            window.location.href = '/admin/analytics#admin-analytics';
+        } else if (tabId === 'ai-monitoring') {
+            window.location.href = '/admin/ai-monitoring#admin-ai-monitoring';
+        } else if (tabId === 'fraud-detection') {
+            window.location.href = '/admin/fraud-detection#admin-fraud-detection';
+        } else if (tabId === 'settings') {
+            window.location.href = '/admin/settings#admin-settings';
         }
     };
 
@@ -210,10 +231,10 @@ const AdminSidebar = ({ activeTab = 'dashboard', onSelectTab }) => {
 
             {/* BOTTOM PROFILE USER */}
             <div className="adm-sidebar-profile">
-                <div className="adm-profile-avatar">RK</div>
+                <div className="adm-profile-avatar">{initials}</div>
                 <div className="adm-profile-info">
-                    <span className="adm-profile-name">Rohan Kapoor</span>
-                    <span className="adm-profile-role">Super Admin</span>
+                    <span className="adm-profile-name" title={adminEmail}>{adminEmail}</span>
+                    <span className="adm-profile-role">Admin</span>
                 </div>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2" style={{ marginLeft: 'auto' }}>
                     <polyline points="6 9 12 15 18 9" />

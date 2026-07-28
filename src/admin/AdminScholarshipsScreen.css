@@ -1,0 +1,365 @@
+/* ─────────────────────────────────────────────────────────────
+   AdminScholarshipsScreen.css
+   ───────────────────────────────────────────────────────────── */
+
+/* Re-use topbar utility classes from AdminDashboardScreen.css */
+@import './AdminDashboardScreen.css';
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.sch-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f6f8fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #0f172a;
+}
+
+.sch-main {
+    flex: 1;
+    padding: 24px 32px 40px 32px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.sch-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+.sch-bc-sep { color: #cbd5e1; }
+.sch-bc-active { color: #64748b; font-weight: 500; }
+
+/* ── Page Header ────────────────────────────────────────────── */
+.sch-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.sch-page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+    line-height: 1.2;
+}
+.sch-page-sub {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.sch-new-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #ff7b00;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+    white-space: nowrap;
+}
+.sch-new-btn:hover { background: #ea6c00; }
+
+/* ── Stat Cards ─────────────────────────────────────────────── */
+.sch-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.sch-stat-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.sch-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sch-stat-icon.orange { background: #fff7ed; color: #ea580c; }
+.sch-stat-icon.amber  { background: #fffbeb; color: #d97706; }
+.sch-stat-icon.green  { background: #f0fdf4; color: #16a34a; }
+.sch-stat-icon.blue   { background: #eff6ff; color: #2563eb; }
+
+.sch-stat-label {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+.sch-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+}
+.sch-stat-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    margin-top: 3px;
+}
+.sch-stat-sub.green  { color: #16a34a; }
+.sch-stat-sub.amber  { color: #d97706; }
+
+/* ── Body Grid ──────────────────────────────────────────────── */
+.sch-body {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* ── Campaigns Panel ────────────────────────────────────────── */
+.sch-campaigns-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.sch-panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+}
+
+.sch-campaign-card {
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    margin-bottom: 10px;
+}
+.sch-campaign-card:last-child { margin-bottom: 0; }
+.sch-campaign-card:hover { background: #f8fafc; }
+.sch-campaign-card.selected {
+    background: #fff7ed;
+    border-color: #fed7aa;
+}
+
+.sch-campaign-row1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+.sch-campaign-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+}
+.sch-campaign-sponsor {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+.sch-campaign-winners {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.sch-campaign-row2 {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+.sch-campaign-amt  { font-size: 13px; font-weight: 700; color: #0f172a; }
+.sch-campaign-of   { font-size: 11px; color: #94a3b8; }
+
+.sch-progress-track {
+    height: 5px;
+    background: #f1f5f9;
+    border-radius: 99px;
+    overflow: hidden;
+}
+.sch-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+/* ── Winners Panel ──────────────────────────────────────────── */
+.sch-winners-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.sch-winners-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+.sch-winners-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+}
+.sch-winners-title span { color: #ff7b00; }
+
+.sch-winners-actions {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+.sch-reject-btn {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #64748b;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.sch-reject-btn:hover { border-color: #ef4444; color: #ef4444; background: #fff5f5; }
+
+.sch-approve-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ff7b00;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+}
+.sch-approve-btn:hover { background: #ea6c00; }
+
+/* ── Table ──────────────────────────────────────────────────── */
+.sch-table-wrapper { overflow-x: auto; }
+
+.sch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.sch-table thead tr {
+    border-bottom: 1px solid #f1f5f9;
+}
+.sch-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 8px 12px;
+}
+.sch-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+}
+.sch-table tbody tr:last-child td { border-bottom: none; }
+.sch-table tbody tr:hover td { background: #f8fafc; }
+
+.sch-student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sch-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sch-student-name { font-weight: 500; color: #0f172a; }
+.sch-rank    { font-weight: 600; color: #475569; font-size: 12.5px; }
+.sch-amount  { font-weight: 600; color: #0f172a; }
+.sch-sponsor { color: #64748b; font-size: 12.5px; }
+
+/* Verification badge */
+.sch-verif {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.03em;
+}
+.sch-verif.verified { background: #dcfce7; color: #16a34a; }
+.sch-verif.review   { background: #fef3c7; color: #b45309; }
+
+/* Status badge */
+.sch-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    letter-spacing: 0.03em;
+}
+.sch-status.approved { background: #dcfce7; color: #16a34a; }
+.sch-status.pending  { background: #fef3c7; color: #b45309; }
+.sch-status.paid     { background: #dbeafe; color: #1d4ed8; }
+.sch-status.onhold   { background: #fee2e2; color: #dc2626; }
+
+.sch-row-menu {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    transition: background 0.15s;
+}
+.sch-row-menu:hover { background: #f1f5f9; color: #475569; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .sch-stats-row { grid-template-columns: repeat(2, 1fr); }
+    .sch-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .sch-main { padding: 16px; }
+    .sch-stats-row { grid-template-columns: 1fr; }
+}

@@ -5,7 +5,6 @@ const StudentSidebar = ({ activeTab = 'dashboard', onSelectTab }) => {
     const navigationItems = [
         { id: 'dashboard', label: 'Dashboard', activeDot: true },
         { id: 'assessments', label: 'Assessments' },
-        { id: 'sprints', label: 'Sprints' },
         { id: 'results', label: 'Results' },
         { id: 'leaderboard', label: 'Leaderboard' },
         { id: 'scholarships', label: 'Scholarships' },
@@ -63,9 +62,6 @@ const StudentSidebar = ({ activeTab = 'dashboard', onSelectTab }) => {
                                 )}
                                 {item.id === 'assessments' && (
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /></svg>
-                                )}
-                                {item.id === 'sprints' && (
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
                                 )}
                                 {item.id === 'results' && (
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>

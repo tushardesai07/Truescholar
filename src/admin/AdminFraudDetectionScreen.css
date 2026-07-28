@@ -1,0 +1,320 @@
+/* ─────────────────────────────────────────────────────────────
+   AdminFraudDetectionScreen.css
+   ───────────────────────────────────────────────────────────── */
+
+@import './AdminDashboardScreen.css';
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.frd-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f6f8fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #0f172a;
+}
+.frd-main {
+    flex: 1;
+    padding: 24px 32px 40px 32px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.frd-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+.frd-bc-sep    { color: #cbd5e1; }
+.frd-bc-active { color: #64748b; font-weight: 500; }
+
+/* ── Page Header ────────────────────────────────────────────── */
+.frd-page-header {
+    margin-bottom: 24px;
+}
+.frd-page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+    line-height: 1.2;
+}
+.frd-page-sub {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* ── Stat Cards Row ─────────────────────────────────────────── */
+.frd-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.frd-stat-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.frd-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.frd-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.frd-stat-menu {
+    color: #94a3b8;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+.frd-stat-val {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+.frd-stat-delta {
+    font-size: 11.5px;
+    font-weight: 500;
+}
+.frd-stat-delta.green   { color: #16a34a; font-weight: 600; }
+.frd-stat-delta.red     { color: #ef4444; font-weight: 600; }
+.frd-stat-delta.neutral { color: #94a3b8; }
+
+/* ── Main Panel ─────────────────────────────────────────────── */
+.frd-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    overflow: hidden;
+}
+
+/* ── Filter Row ─────────────────────────────────────────────── */
+.frd-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.frd-local-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 99px;
+    padding: 8px 16px;
+    width: 320px;
+    transition: background 0.2s, border-color 0.2s;
+}
+.frd-local-search:focus-within {
+    background: #fff;
+    border-color: #cbd5e1;
+}
+.frd-local-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #334155;
+    width: 100%;
+}
+.frd-local-search input::placeholder { color: #94a3b8; }
+
+.frd-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.frd-chip {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.frd-chip:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+.frd-chip.active {
+    background: #475569;
+    border-color: #475569;
+    color: #fff;
+}
+
+/* ── Table ──────────────────────────────────────────────────── */
+.frd-table-wrapper {
+    overflow-x: auto;
+}
+.frd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.frd-table thead tr {
+    background: #fafafa;
+    border-bottom: 1px solid #f1f5f9;
+}
+.frd-table th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 20px;
+}
+.frd-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+}
+.frd-table tbody tr:last-child td { border-bottom: none; }
+.frd-table tbody tr:hover td { background: #f8fafc; }
+
+/* Account Cell */
+.frd-acc-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.frd-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+.frd-acc-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+.frd-acc-uid {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* Risk Score */
+.frd-risk-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 110px;
+}
+.frd-risk-track {
+    flex: 1;
+    height: 4px;
+    background: #f1f5f9;
+    border-radius: 2px;
+    overflow: hidden;
+}
+.frd-risk-fill {
+    height: 100%;
+    border-radius: 2px;
+}
+.frd-risk-val {
+    font-size: 12px;
+    font-weight: 700;
+    width: 20px;
+}
+
+/* Text Cells */
+.frd-signal { color: #475569; font-size: 12.5px; }
+.frd-assessments { color: #475569; font-weight: 500; }
+.frd-lastseen { color: #64748b; font-size: 12px; }
+
+/* Status Badges */
+.frd-status {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.05em;
+}
+.frd-status.review  { background: #fef3c7; color: #b45309; }
+.frd-status.monitor { background: #f1f5f9; color: #64748b; }
+.frd-status.blocked { background: #475569; color: #fff; }
+
+/* Actions */
+.frd-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.frd-btn-review {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.frd-btn-review:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+}
+.frd-btn-block {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+.frd-btn-block:hover {
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .frd-stats-row { grid-template-columns: repeat(2, 1fr); }
+    .frd-filter-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .frd-local-search { width: 100%; }
+}
+@media (max-width: 640px) {
+    .frd-main { padding: 16px; }
+    .frd-stats-row { grid-template-columns: 1fr; }
+    .frd-chips { flex-wrap: wrap; }
+}

@@ -1,42 +1,78 @@
-import React, { useState, useEffect } from 'react';
-import OlympicMetric from './screens/OlympicMetric';
-import LoginScreen from './screens/LoginScreen';
-import RegisterScreen from './screens/RegisterScreen';
-import VerifyOtpScreen from './screens/VerifyOtpScreen';
-import IdentityVerificationScreen from './screens/IdentityVerificationScreen';
-import AccountCreatedScreen from './screens/AccountCreatedScreen';
-import WelcomeScreen from './onboarding/WelcomeScreen';
-import SelectStudentTypeScreen from './onboarding/SelectStudentTypeScreen';
-import AcademicInfoScreen from './onboarding/AcademicInfoScreen';
-import SchoolDetailsScreen from './onboarding/SchoolDetailsScreen';
-import InterestsScreen from './onboarding/InterestsScreen';
-import ProfileCompleteScreen from './onboarding/ProfileCompleteScreen';
-import StudentDashboard from './student/StudentDashboard';
-import AssessmentsScreen from './student/AssessmentsScreen';
-import ResultsScreen from './student/ResultsScreen';
-import LeaderboardScreen from './student/LeaderboardScreen';
-import ScholarshipsScreen from './student/ScholarshipsScreen';
-import CertificatesScreen from './student/CertificatesScreen';
-import AchievementsScreen from './student/AchievementsScreen';
-import NotificationsScreen from './student/NotificationsScreen';
-import ProfileScreen from './student/ProfileScreen';
-import HelpSupportScreen from './student/HelpSupportScreen';
-import SettingsScreen from './setting/SettingsScreen';
-import SettingNotificationScreen from './setting/SettingNotificationScreen';
-import SettingSecurityScreen from './setting/SettingSecurityScreen';
-import SettingPayoutsScreen from './setting/SettingPayoutsScreen';
-import SettingPreferencesScreen from './setting/SettingPreferencesScreen';
-import AdminLoginScreen from './admin/AdminLoginScreen';
-import AdminDashboardScreen from './admin/AdminDashboardScreen';
-import AdminStudentsScreen from './admin/AdminStudentsScreen';
-import AdminVerificationsScreen from './admin/AdminVerificationsScreen';
-import AdminAssessmentsScreen from './admin/AdminAssessmentsScreen';
-import AdminQuestionBankScreen from './admin/AdminQuestionBankScreen';
-import AdminLiveMonitoringScreen from './admin/AdminLiveMonitoringScreen';
-import AdminLeaderboardScreen from './admin/AdminLeaderboardScreen';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import './App.css';
 
-function App() {
+// Lazy-loaded screens — each becomes its own chunk (loaded on demand)
+const OlympicMetric              = lazy(() => import('./screens/OlympicMetric'));
+const LoginScreen                = lazy(() => import('./screens/LoginScreen'));
+const RegisterScreen             = lazy(() => import('./screens/RegisterScreen'));
+const VerifyOtpScreen            = lazy(() => import('./screens/VerifyOtpScreen'));
+const IdentityVerificationScreen = lazy(() => import('./screens/IdentityVerificationScreen'));
+const AccountCreatedScreen       = lazy(() => import('./screens/AccountCreatedScreen'));
+
+// Onboarding
+const WelcomeScreen              = lazy(() => import('./onboarding/WelcomeScreen'));
+const SelectStudentTypeScreen    = lazy(() => import('./onboarding/SelectStudentTypeScreen'));
+const AcademicInfoScreen         = lazy(() => import('./onboarding/AcademicInfoScreen'));
+const SchoolDetailsScreen        = lazy(() => import('./onboarding/SchoolDetailsScreen'));
+const InterestsScreen            = lazy(() => import('./onboarding/InterestsScreen'));
+const ProfileCompleteScreen      = lazy(() => import('./onboarding/ProfileCompleteScreen'));
+
+// Student
+const StudentDashboard           = lazy(() => import('./student/StudentDashboard'));
+const AssessmentsScreen          = lazy(() => import('./student/AssessmentsScreen'));
+const ResultsScreen              = lazy(() => import('./student/ResultsScreen'));
+const LeaderboardScreen          = lazy(() => import('./student/LeaderboardScreen'));
+const ScholarshipsScreen         = lazy(() => import('./student/ScholarshipsScreen'));
+const CertificatesScreen         = lazy(() => import('./student/CertificatesScreen'));
+const AchievementsScreen         = lazy(() => import('./student/AchievementsScreen'));
+const NotificationsScreen        = lazy(() => import('./student/NotificationsScreen'));
+const ProfileScreen              = lazy(() => import('./student/ProfileScreen'));
+const HelpSupportScreen          = lazy(() => import('./student/HelpSupportScreen'));
+
+// Settings
+const SettingsScreen             = lazy(() => import('./setting/SettingsScreen'));
+const SettingNotificationScreen  = lazy(() => import('./setting/SettingNotificationScreen'));
+const SettingSecurityScreen      = lazy(() => import('./setting/SettingSecurityScreen'));
+const SettingPayoutsScreen       = lazy(() => import('./setting/SettingPayoutsScreen'));
+const SettingPreferencesScreen   = lazy(() => import('./setting/SettingPreferencesScreen'));
+
+// Admin
+const AdminLoginScreen           = lazy(() => import('./admin/AdminLoginScreen'));
+const AdminDashboardScreen       = lazy(() => import('./admin/AdminDashboardScreen'));
+const AdminStudentsScreen        = lazy(() => import('./admin/AdminStudentsScreen'));
+const AdminVerificationsScreen   = lazy(() => import('./admin/AdminVerificationsScreen'));
+const AdminAssessmentsScreen     = lazy(() => import('./admin/AdminAssessmentsScreen'));
+const AdminQuestionBankScreen    = lazy(() => import('./admin/AdminQuestionBankScreen'));
+const AdminLiveMonitoringScreen  = lazy(() => import('./admin/AdminLiveMonitoringScreen'));
+const AdminLeaderboardScreen     = lazy(() => import('./admin/AdminLeaderboardScreen'));
+const AdminScholarshipsScreen    = lazy(() => import('./admin/AdminScholarshipsScreen'));
+const AdminCertificatesScreen    = lazy(() => import('./admin/AdminCertificatesScreen'));
+const AdminSponsorsScreen        = lazy(() => import('./admin/AdminSponsorsScreen'));
+const AdminReportsScreen         = lazy(() => import('./admin/AdminReportsScreen'));
+const AdminAnalyticsScreen       = lazy(() => import('./admin/AdminAnalyticsScreen'));
+const AdminAIMonitoringScreen    = lazy(() => import('./admin/AdminAIMonitoringScreen'));
+const AdminFraudDetectionScreen  = lazy(() => import('./admin/AdminFraudDetectionScreen'));
+const AdminSettingsScreen        = lazy(() => import('./admin/AdminSettingsScreen'));
+
+// Minimal loading fallback shown while a chunk is being fetched
+function PageLoader() {
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: '100vh',
+      background: 'var(--bg-primary, #0a0a0f)',
+      color: 'var(--text-secondary, #888)',
+      fontSize: '14px',
+      letterSpacing: '0.05em',
+    }}>
+      Loading…
+    </div>
+  );
+}
+
+function AppRoutes() {
   const [currentHash, setCurrentHash] = useState(window.location.hash);
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
@@ -55,221 +91,106 @@ function App() {
 
   const cleanPath = currentPath.toLowerCase().replace(/\/$/, '');
 
-  // Hash-based admin routing overrides
-  if (currentHash === '#admin-dashboard') {
-    return <AdminDashboardScreen />;
-  }
+  // Resolve which screen to render — a single component reference
+  let Screen = OlympicMetric; // default
 
-  if (currentHash === '#admin-students') {
-    return <AdminStudentsScreen />;
-  }
+  // --- Hash-based admin routes ---
+  if (currentHash === '#admin-dashboard')      Screen = AdminDashboardScreen;
+  else if (currentHash === '#admin-students')       Screen = AdminStudentsScreen;
+  else if (currentHash === '#admin-verifications')  Screen = AdminVerificationsScreen;
+  else if (currentHash === '#admin-assessments')    Screen = AdminAssessmentsScreen;
+  else if (currentHash === '#admin-question-bank')  Screen = AdminQuestionBankScreen;
+  else if (currentHash === '#admin-live-monitoring')Screen = AdminLiveMonitoringScreen;
+  else if (currentHash === '#admin-leaderboards')   Screen = AdminLeaderboardScreen;
+  else if (currentHash === '#admin-scholarships')   Screen = AdminScholarshipsScreen;
+  else if (currentHash === '#admin-certificates')   Screen = AdminCertificatesScreen;
+  else if (currentHash === '#admin-sponsors')        Screen = AdminSponsorsScreen;
+  else if (currentHash === '#admin-reports')         Screen = AdminReportsScreen;
+  else if (currentHash === '#admin-analytics')       Screen = AdminAnalyticsScreen;
+  else if (currentHash === '#admin-ai-monitoring')   Screen = AdminAIMonitoringScreen;
+  else if (currentHash === '#admin-fraud-detection') Screen = AdminFraudDetectionScreen;
+  else if (currentHash === '#admin-settings')        Screen = AdminSettingsScreen;
+  else if (currentHash === '#admin' || currentHash === '#admin-login') Screen = AdminLoginScreen;
 
-  if (currentHash === '#admin-verifications') {
-    return <AdminVerificationsScreen />;
-  }
+  // --- Path-based admin routes ---
+  else if (cleanPath === '/admin/dashboard'      || cleanPath === '/admin-dashboard')      Screen = AdminDashboardScreen;
+  else if (cleanPath === '/admin/students'       || cleanPath === '/admin-students')       Screen = AdminStudentsScreen;
+  else if (cleanPath === '/admin/verifications'  || cleanPath === '/admin-verifications')  Screen = AdminVerificationsScreen;
+  else if (cleanPath === '/admin/assessments'    || cleanPath === '/admin-assessments')    Screen = AdminAssessmentsScreen;
+  else if (cleanPath === '/admin/question-bank'  || cleanPath === '/admin-question-bank')  Screen = AdminQuestionBankScreen;
+  else if (cleanPath === '/admin/live-monitoring'|| cleanPath === '/admin-live-monitoring')Screen = AdminLiveMonitoringScreen;
+  else if (cleanPath === '/admin/leaderboards'   || cleanPath === '/admin-leaderboards')   Screen = AdminLeaderboardScreen;
+  else if (cleanPath === '/admin/scholarships'   || cleanPath === '/admin-scholarships')   Screen = AdminScholarshipsScreen;
+  else if (cleanPath === '/admin/certificates'   || cleanPath === '/admin-certificates')   Screen = AdminCertificatesScreen;
+  else if (cleanPath === '/admin/sponsors'        || cleanPath === '/admin-sponsors')        Screen = AdminSponsorsScreen;
+  else if (cleanPath === '/admin/reports'         || cleanPath === '/admin-reports')         Screen = AdminReportsScreen;
+  else if (cleanPath === '/admin/analytics'       || cleanPath === '/admin-analytics')       Screen = AdminAnalyticsScreen;
+  else if (cleanPath === '/admin/ai-monitoring'   || cleanPath === '/admin-ai-monitoring')   Screen = AdminAIMonitoringScreen;
+  else if (cleanPath === '/admin/fraud-detection' || cleanPath === '/admin-fraud-detection') Screen = AdminFraudDetectionScreen;
+  else if (cleanPath === '/admin/settings'        || cleanPath === '/admin-settings')        Screen = AdminSettingsScreen;
+  else if (cleanPath === '/admin' || cleanPath === '/admin/login' || cleanPath === '/admin-login') Screen = AdminLoginScreen;
 
-  if (currentHash === '#admin-assessments') {
-    return <AdminAssessmentsScreen />;
-  }
+  // --- Path-based student / public routes ---
+  else if (cleanPath === '/olympic-metric' || cleanPath === '/olympicmetric' || cleanPath === '/olympic') Screen = OlympicMetric;
+  else if (cleanPath === '/login')                                                         Screen = LoginScreen;
+  else if (cleanPath === '/register')                                                      Screen = RegisterScreen;
+  else if (cleanPath === '/dashboard' || cleanPath === '/student-dashboard')               Screen = StudentDashboard;
+  else if (cleanPath === '/assessments')                                                   Screen = AssessmentsScreen;
+  else if (cleanPath === '/results')                                                       Screen = ResultsScreen;
+  else if (cleanPath === '/leaderboard')                                                   Screen = LeaderboardScreen;
+  else if (cleanPath === '/scholarships')                                                  Screen = ScholarshipsScreen;
+  else if (cleanPath === '/certificates')                                                  Screen = CertificatesScreen;
+  else if (cleanPath === '/achievements')                                                  Screen = AchievementsScreen;
+  else if (cleanPath === '/notifications')                                                 Screen = NotificationsScreen;
+  else if (cleanPath === '/profile')                                                       Screen = ProfileScreen;
+  else if (cleanPath === '/settings')                                                      Screen = SettingsScreen;
+  else if (cleanPath === '/help')                                                          Screen = HelpSupportScreen;
 
-  if (currentHash === '#admin-question-bank') {
-    return <AdminQuestionBankScreen />;
-  }
-
-  if (currentHash === '#admin-live-monitoring') {
-    return <AdminLiveMonitoringScreen />;
-  }
-
-  if (currentHash === '#admin-leaderboards') {
-    return <AdminLeaderboardScreen />;
-  }
-
-  if (currentHash === '#admin' || currentHash === '#admin-login') {
-    return <AdminLoginScreen />;
-  }
-
-  // Admin path-based routes
-  if (cleanPath === '/admin/dashboard' || cleanPath === '/admin-dashboard') {
-    return <AdminDashboardScreen />;
-  }
-
-  if (cleanPath === '/admin/students' || cleanPath === '/admin-students') {
-    return <AdminStudentsScreen />;
-  }
-
-  if (cleanPath === '/admin/verifications' || cleanPath === '/admin-verifications') {
-    return <AdminVerificationsScreen />;
-  }
-
-  if (cleanPath === '/admin/assessments' || cleanPath === '/admin-assessments') {
-    return <AdminAssessmentsScreen />;
-  }
-
-  if (cleanPath === '/admin/question-bank' || cleanPath === '/admin-question-bank') {
-    return <AdminQuestionBankScreen />;
-  }
-
-  if (cleanPath === '/admin/live-monitoring' || cleanPath === '/admin-live-monitoring') {
-    return <AdminLiveMonitoringScreen />;
-  }
-
-  if (cleanPath === '/admin/leaderboards' || cleanPath === '/admin-leaderboards') {
-    return <AdminLeaderboardScreen />;
-  }
-
-  if (cleanPath === '/admin' || cleanPath === '/admin/login' || cleanPath === '/admin-login') {
-    return <AdminLoginScreen />;
-  }
-
-  // Check path-based routes
-  if (cleanPath === '/olympic-metric' || cleanPath === '/olympicmetric' || cleanPath === '/olympic') {
-    return <OlympicMetric />;
-  }
-
-  if (cleanPath === '/login') return <LoginScreen />;
-  if (cleanPath === '/register') return <RegisterScreen />;
-  if (cleanPath === '/dashboard' || cleanPath === '/student-dashboard') return <StudentDashboard />;
-  if (cleanPath === '/assessments') return <AssessmentsScreen />;
-  if (cleanPath === '/results') return <ResultsScreen />;
-  if (cleanPath === '/leaderboard') return <LeaderboardScreen />;
-  if (cleanPath === '/scholarships') return <ScholarshipsScreen />;
-  if (cleanPath === '/certificates') return <CertificatesScreen />;
-  if (cleanPath === '/achievements') return <AchievementsScreen />;
-  if (cleanPath === '/notifications') return <NotificationsScreen />;
-  if (cleanPath === '/profile') return <ProfileScreen />;
-  if (cleanPath === '/settings') return <SettingsScreen />;
-  if (cleanPath === '/help') return <HelpSupportScreen />;
-
-  // Simple routing based on hash
-  if (currentHash === '#login') {
-    return <LoginScreen />;
-  }
-
-  if (currentHash === '#register') {
-    return <RegisterScreen />;
-  }
-
-  if (currentHash === '#verify-otp') {
-    return <VerifyOtpScreen />;
-  }
-
-  if (currentHash === '#identity-verification' || currentHash === '#verify-identity') {
-    return <IdentityVerificationScreen />;
-  }
-
-  if (currentHash === '#account-created' || currentHash === '#verified') {
-    return <AccountCreatedScreen />;
-  }
-
-  if (currentHash === '#onboarding' || currentHash === '#welcome') {
-    return <WelcomeScreen />;
-  }
-
-  if (currentHash === '#select-student-type' || currentHash === '#student-type') {
-    return <SelectStudentTypeScreen />;
-  }
-
-  if (currentHash === '#academic-info' || currentHash === '#academic') {
-    return <AcademicInfoScreen />;
-  }
-
-  if (currentHash === '#school-details' || currentHash === '#school') {
-    return <SchoolDetailsScreen />;
-  }
-
-  if (currentHash === '#interests' || currentHash === '#interest') {
-    return <InterestsScreen />;
-  }
-
-  if (currentHash === '#profile-complete' || currentHash === '#complete') {
-    return <ProfileCompleteScreen />;
-  }
-
-  if (currentHash === '#assessments') {
-    return <AssessmentsScreen />;
-  }
-
-  if (currentHash === '#results') {
-    return <ResultsScreen />;
-  }
-
-  if (currentHash === '#student-leaderboard') {
-    return <LeaderboardScreen />;
-  }
-
-  if (currentHash === '#student-scholarships') {
-    return <ScholarshipsScreen />;
-  }
-
-  if (currentHash === '#certificates') {
-    return <CertificatesScreen />;
-  }
-
-  if (currentHash === '#achievements') {
-    return <AchievementsScreen />;
-  }
-
-  if (currentHash === '#notifications') {
-    return <NotificationsScreen />;
-  }
-
-  if (currentHash === '#profile') {
-    return <ProfileScreen />;
-  }
-
-  if (currentHash === '#help' || currentHash === '#help-support') {
-    return <HelpSupportScreen />;
-  }
-
-  if (currentHash === '#setting-notifications' || currentHash === '#settings/notifications') {
-    return <SettingNotificationScreen />;
-  }
-
-  if (currentHash === '#setting-security' || currentHash === '#settings/security') {
-    return <SettingSecurityScreen />;
-  }
-
-  if (currentHash === '#setting-payouts' || currentHash === '#settings/payouts') {
-    return <SettingPayoutsScreen />;
-  }
-
-  if (currentHash === '#setting-preferences' || currentHash === '#settings/preferences') {
-    return <SettingPreferencesScreen />;
-  }
-
-  if (currentHash === '#settings' || currentHash === '#setting') {
-    return <SettingsScreen />;
-  }
-
-  if (currentHash === '#dashboard' || currentHash === '#student-dashboard') {
-    return <StudentDashboard />;
-  }
-
-  if (currentHash === '#admin' || currentHash === '#admin-login') {
-    return <AdminLoginScreen />;
-  }
-
-  if (currentHash === '#admin-dashboard') {
-    return <AdminDashboardScreen />;
-  }
-
-  if (currentHash === '#olympic-metric' || currentHash === '#olympicmetric' || currentHash === '#olympic') {
-    return <OlympicMetric />;
-  }
-
-  // Anchor sections on OlympicMetric screen
-  if (
+  // --- Hash-based student / auth routes ---
+  else if (currentHash === '#login')                                                       Screen = LoginScreen;
+  else if (currentHash === '#register')                                                    Screen = RegisterScreen;
+  else if (currentHash === '#verify-otp')                                                  Screen = VerifyOtpScreen;
+  else if (currentHash === '#identity-verification' || currentHash === '#verify-identity') Screen = IdentityVerificationScreen;
+  else if (currentHash === '#account-created'       || currentHash === '#verified')        Screen = AccountCreatedScreen;
+  else if (currentHash === '#onboarding'            || currentHash === '#welcome')         Screen = WelcomeScreen;
+  else if (currentHash === '#select-student-type'   || currentHash === '#student-type')   Screen = SelectStudentTypeScreen;
+  else if (currentHash === '#academic-info'          || currentHash === '#academic')       Screen = AcademicInfoScreen;
+  else if (currentHash === '#school-details'         || currentHash === '#school')         Screen = SchoolDetailsScreen;
+  else if (currentHash === '#interests'              || currentHash === '#interest')        Screen = InterestsScreen;
+  else if (currentHash === '#profile-complete'       || currentHash === '#complete')       Screen = ProfileCompleteScreen;
+  else if (currentHash === '#assessments')                                                 Screen = AssessmentsScreen;
+  else if (currentHash === '#results')                                                     Screen = ResultsScreen;
+  else if (currentHash === '#student-leaderboard')                                         Screen = LeaderboardScreen;
+  else if (currentHash === '#student-scholarships')                                        Screen = ScholarshipsScreen;
+  else if (currentHash === '#certificates')                                                Screen = CertificatesScreen;
+  else if (currentHash === '#achievements')                                                Screen = AchievementsScreen;
+  else if (currentHash === '#notifications')                                               Screen = NotificationsScreen;
+  else if (currentHash === '#profile')                                                     Screen = ProfileScreen;
+  else if (currentHash === '#help' || currentHash === '#help-support')                    Screen = HelpSupportScreen;
+  else if (currentHash === '#setting-notifications' || currentHash === '#settings/notifications') Screen = SettingNotificationScreen;
+  else if (currentHash === '#setting-security'      || currentHash === '#settings/security')      Screen = SettingSecurityScreen;
+  else if (currentHash === '#setting-payouts'       || currentHash === '#settings/payouts')       Screen = SettingPayoutsScreen;
+  else if (currentHash === '#setting-preferences'   || currentHash === '#settings/preferences')   Screen = SettingPreferencesScreen;
+  else if (currentHash === '#settings'              || currentHash === '#setting')                 Screen = SettingsScreen;
+  else if (currentHash === '#dashboard'             || currentHash === '#student-dashboard')       Screen = StudentDashboard;
+  else if (
     currentHash === '#how-it-works' ||
-    currentHash === '#scholarships' ||
-    currentHash === '#leaderboard' ||
-    currentHash === '#features' ||
+    currentHash === '#scholarships'  ||
+    currentHash === '#leaderboard'   ||
+    currentHash === '#features'      ||
     currentHash === '#faq'
-  ) {
-    return <OlympicMetric />;
-  }
+  ) Screen = OlympicMetric;
 
-  // Default to OlympicMetric screen when visiting root URL /
-  return <OlympicMetric />;
+  return <Screen />;
+}
+
+// Wrap the router in a single Suspense so lazy chunks work correctly
+function App() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <AppRoutes />
+    </Suspense>
+  );
 }
 
 export default App;

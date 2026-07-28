@@ -6,6 +6,10 @@ const StudentDashboard = () => {
     const [activeTab, setActiveTab] = useState('dashboard');
     const [searchQuery, setSearchQuery] = useState('');
 
+    const userName = localStorage.getItem('ts_user_name') || 'Student';
+    const firstName = userName.split(' ')[0];
+    const initial = userName.charAt(0).toUpperCase();
+
     const upcomingAssessments = [
         {
             id: 1,
@@ -125,9 +129,9 @@ const StudentDashboard = () => {
 
                         {/* Profile Pill */}
                         <div className="sd-user-profile-pill">
-                            <div className="sd-avatar">A</div>
+                            <div className="sd-avatar">{initial}</div>
                             <div className="sd-user-info">
-                                <span className="sd-user-name">Aarav Mehta</span>
+                                <span className="sd-user-name">{userName}</span>
                                 <span className="sd-user-rank">Rank 847 &middot; National</span>
                             </div>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#888" strokeWidth="2">
@@ -141,7 +145,7 @@ const StudentDashboard = () => {
                 <div className="sd-greeting-row">
                     <div className="sd-greeting-left">
                         <h1 className="sd-greeting-title">
-                            Good evening, <span className="text-orange">Aarav</span>.
+                            Good evening, <span className="text-orange">{firstName}</span>.
                         </h1>
                         <p className="sd-greeting-desc">
                             You're 213 ranks higher this week. Keep the streak alive.

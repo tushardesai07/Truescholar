@@ -4,7 +4,7 @@ import './AdminLoginScreen.css';
 
 const AdminLoginScreen = () => {
     const [step, setStep] = useState(1); // 1: Credentials, 2: 2FA Two-Factor Code
-    const [workEmail, setWorkEmail] = useState(' ');
+    const [workEmail, setWorkEmail] = useState('');
     const [password, setPassword] = useState('');
     const [trustDevice, setTrustDevice] = useState(true);
     const [showPassword, setShowPassword] = useState(false);
@@ -21,10 +21,18 @@ const AdminLoginScreen = () => {
         useRef(null)
     ];
 
+    // Valid admin credentials
+    const ADMIN_EMAIL    = 'admin@atlantechglobal.com';
+    const ADMIN_PASSWORD = 'Admin@123';
+
     const handleCredentialsSubmit = (e) => {
         e.preventDefault();
         if (!workEmail || !password) {
             setErrorMsg('Please provide both work email and password.');
+            return;
+        }
+        if (workEmail.trim() !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+            setErrorMsg('Invalid email or password. Please try again.');
             return;
         }
         setErrorMsg('');
