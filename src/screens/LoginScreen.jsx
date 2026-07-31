@@ -19,38 +19,19 @@ const LoginScreen = () => {
         setLoading(true);
         setErrorMsg('');
 
-        // ── BYPASS LOGIN ──────────────────────────────────────────
-        if (
-            emailOrPhone.trim().toLowerCase() === 'tushardesai1403@gmail.com' &&
-            password === '123'
-        ) {
-            localStorage.setItem('ts_user_id', 'bypass_user_001');
-            localStorage.setItem('ts_session_token', 'bypass_session_token_2026');
-            localStorage.setItem('ts_user_name', 'Tushar Desai');
-            localStorage.setItem('ts_user_email', 'tushardesai1403@gmail.com');
-            localStorage.setItem('ts_bypass_mode', '1');
-            localStorage.setItem('ts_otp_purpose', 'login');
-            setLoading(false);
-            window.location.hash = '#verify-otp';
-            return;
-        }
-        // ─────────────────────────────────────────────────────────
-
         try {
             const data = await login({
                 email_or_phone: emailOrPhone,
-                password: password,
-                remember_me: rememberMe
+                password:       password,
+                remember_me:    rememberMe,
             });
-            
+
             if (data.success) {
-                // Save user details to localStorage for Verification flow
-                localStorage.setItem('ts_user_id', data.user_id);
-                localStorage.setItem('ts_session_token', data.session_token);
-                // Also store a marker for resending OTP purpose
+                // Store temp data needed for OTP step
+                localStorage.setItem('ts_user_id',     data.user_id);
                 localStorage.setItem('ts_otp_purpose', 'login');
-                
-                // Navigate to Verify OTP screen
+                localStorage.setItem('ts_remember_me', rememberMe ? '1' : '0');
+
                 window.location.hash = '#verify-otp';
             }
         } catch (err) {
@@ -234,6 +215,19 @@ const LoginScreen = () => {
                         <div className="login-signup">
                             New to True Scholar? <a href="#register" className="text-orange">Create an account</a>
                         </div>
+
+                        <div className="admin-login-divider"></div>
+
+                        <button
+                            type="button"
+                            className="admin-login-btn"
+                            onClick={() => { window.location.hash = '#admin-login'; }}
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            Admin Login
+                        </button>
 
                     </form>
                 </div>

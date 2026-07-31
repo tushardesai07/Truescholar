@@ -9,6 +9,7 @@ const RegisterScreen = () => {
     const [phone, setPhone] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [termsAccepted, setTermsAccepted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
 
@@ -16,6 +17,10 @@ const RegisterScreen = () => {
         e.preventDefault();
         if (!firstName || !lastName || !email || !password) {
             setErrorMsg('Please fill in all required fields.');
+            return;
+        }
+        if (!termsAccepted) {
+            setErrorMsg('You must agree to the Terms and Privacy Policy.');
             return;
         }
         setLoading(true);
@@ -226,9 +231,18 @@ const RegisterScreen = () => {
                         </div>
 
                         {/* Terms */}
-                        <p className="register-terms">
-                            I agree to the <a href="#">Terms</a>, <a href="#">Privacy</a>, and consent to identity verification for merit certification.
-                        </p>
+                        <div className="register-terms-wrapper" style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '20px', marginTop: '8px' }}>
+                            <input
+                                type="checkbox"
+                                id="termsCheckbox"
+                                checked={termsAccepted}
+                                onChange={(e) => setTermsAccepted(e.target.checked)}
+                                style={{ marginTop: '3px', cursor: 'pointer', width: '16px', height: '16px' }}
+                            />
+                            <label htmlFor="termsCheckbox" className="register-terms" style={{ margin: 0, cursor: 'pointer', fontSize: '13px', lineHeight: '1.4' }}>
+                                I agree to the <a href="#">Terms</a>, <a href="#">Privacy</a>, and consent to identity verification for merit certification.
+                            </label>
+                        </div>
 
                         {/* Submit */}
                         <button type="submit" className="register-submit-btn" disabled={loading}>

@@ -4,6 +4,10 @@
 // ─────────────────────────────────────────────────────
 require('dotenv').config();
 
+// ── JWT startup guard — must run before anything else ─
+// This will call process.exit(1) if JWT_SECRET is missing/weak
+require('./config/jwt');
+
 const express = require('express');
 const cors    = require('cors');
 const app     = express();
@@ -15,12 +19,11 @@ app.use(express.urlencoded({ extended: true }));
 // CORS — allow React frontend to call this API
 app.use(cors({
     origin: [
-        process.env.FRONTEND_URL || 'http://localhost:5173',
-        'http://localhost:3000',
+        process.env.FRONTEND_URL || 'https://truescholar.atlantechglobal.com',
     ],
-    methods:     ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods:        ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true,
+    credentials:    true,
 }));
 
 // ─── Routes ──────────────────────────────────────────
@@ -33,6 +36,7 @@ app.get('/', (req, res) => {
         app:     'TrueScholar AI Backend',
         version: '1.0.0',
         status:  'running',
+        auth:    'JWT (HS256)',
         time:    new Date().toISOString(),
     });
 });
@@ -52,6 +56,7 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`\n🚀 TrueScholar backend running on http://localhost:${PORT}`);
-    console.log(`   ENV: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`   DB:  ${process.env.DB_NAME} @ ${process.env.DB_HOST}\n`);
+    console.log(`   ENV:  ${process.env.NODE_ENV || 'development'}`);
+    console.log(`   DB:   ${process.env.DB_NAME} @ ${process.env.DB_HOST}`);
+    console.log(`   Auth: JWT (HS256, 15min access / 7-30d refresh)\n`);
 });

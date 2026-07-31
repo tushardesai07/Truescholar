@@ -4,7 +4,8 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: #ffffff;
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* Left Pane */
@@ -213,14 +214,16 @@
 .login-right {
     flex: 1;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     padding: 40px 60px;
+    overflow-y: auto;
 }
 
 .login-form-container {
     width: 100%;
     max-width: 400px;
+    padding: 20px 0 40px;
 }
 
 .login-form-title {
@@ -234,14 +237,14 @@
 .login-form-desc {
     font-size: 14px;
     color: #666666;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
     line-height: 1.6;
 }
 
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
 }
 
 .form-group {
@@ -333,7 +336,7 @@
     background: linear-gradient(90deg, #ff9900 0%, #ff5e00 100%);
     color: #ffffff;
     border: none;
-    padding: 16px;
+    padding: 14px;
     border-radius: 12px;
     font-size: 15px;
     font-weight: 600;
@@ -344,7 +347,7 @@
     gap: 8px;
     box-shadow: 0 6px 20px rgba(255, 94, 0, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    margin-top: 8px;
+    margin-top: 4px;
     width: 100%;
 }
 
@@ -368,7 +371,7 @@
     display: flex;
     align-items: center;
     text-align: center;
-    margin: 12px 0;
+    margin: 4px 0;
 }
 
 .or-divider::before,
@@ -427,12 +430,54 @@
     text-align: center;
     font-size: 13px;
     color: #555555;
-    margin-top: 16px;
+    margin-top: 4px;
 }
 
 .login-signup a {
     font-weight: 600;
     text-decoration: none;
+}
+
+/* ── Admin Login ─────────────────────────────────────────── */
+.admin-login-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+    margin: 12px 0 10px;
+}
+
+.admin-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    border: 1.5px dashed #d1d5db;
+    border-radius: 10px;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.22s ease;
+}
+
+.admin-login-btn:hover {
+    border-color: #ff7b00;
+    color: #ff7b00;
+    background: rgba(255, 123, 0, 0.04);
+    box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.08);
+}
+
+.admin-login-btn svg {
+    flex-shrink: 0;
+    transition: stroke 0.22s ease;
+}
+
+.admin-login-btn:hover svg {
+    stroke: #ff7b00;
 }
 
 @media (max-width: 900px) {

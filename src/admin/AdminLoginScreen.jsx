@@ -3,7 +3,8 @@ import { adminLogin } from '../lib/api';
 import './AdminLoginScreen.css';
 
 const AdminLoginScreen = () => {
-    const [step, setStep] = useState(1); // 1: Credentials, 2: 2FA Two-Factor Code
+    const [step, setStep] = useState(1); // 1: Credentials, 2: 2FA
+    const [userId, setUserId] = useState(null);
     const [workEmail, setWorkEmail] = useState('');
     const [password, setPassword] = useState('');
     const [trustDevice, setTrustDevice] = useState(true);
@@ -18,36 +19,43 @@ const AdminLoginScreen = () => {
         useRef(null),
         useRef(null),
         useRef(null),
-        useRef(null)
+        useRef(null),
     ];
 
-    // Valid admin credentials
-    const ADMIN_EMAIL    = 'admin@atlantechglobal.com';
-    const ADMIN_PASSWORD = 'Admin@123';
-
-    const handleCredentialsSubmit = (e) => {
+    // ── Step 1: Validate credentials against the backend ──────────
+    const handleCredentialsSubmit = async (e) => {
         e.preventDefault();
         if (!workEmail || !password) {
             setErrorMsg('Please provide both work email and password.');
             return;
         }
-        if (workEmail.trim() !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
-            setErrorMsg('Invalid email or password. Please try again.');
-            return;
-        }
+        setLoading(true);
         setErrorMsg('');
-        setStep(2); // Proceed to 2FA Two-Factor Code screen
+
+        try {
+            // Send credentials to backend — backend validates and sends 2FA OTP
+            const data = await adminLogin({
+                work_email:   workEmail,
+                password:     password,
+                trust_device: trustDevice,
+            });
+
+            if (data.success) {
+                setUserId(data.user_id);
+                setStep(2); // Proceed to 2FA code entry
+            }
+        } catch (err) {
+            setErrorMsg(err.message || 'Invalid credentials. Please try again.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleOtpChange = (index, value) => {
-        if (value.length > 1) {
-            value = value.slice(-1);
-        }
+        if (value.length > 1) value = value.slice(-1);
         const newOtp = [...otp];
         newOtp[index] = value;
         setOtp(newOtp);
-
-        // Auto-focus next input box
         if (value && index < 5) {
             otpInputRefs[index + 1].current?.focus();
         }
@@ -59,32 +67,39 @@ const AdminLoginScreen = () => {
         }
     };
 
+    // ── Step 2: Verify 2FA code — backend issues JWT on success ───
     const handleTwoFactorSubmit = async (e) => {
         e.preventDefault();
         const code = otp.join('');
+        if (code.length !== 6) {
+            setErrorMsg('Please enter the full 6-digit code.');
+            return;
+        }
         setLoading(true);
         setErrorMsg('');
-        try {
-            let data;
-            try {
-                data = await adminLogin({
-                    work_email: workEmail,
-                    password: password,
-                    trust_device: trustDevice,
-                    two_factor_code: code
-                });
-            } catch (err) {
-                // Fallback mock success
-                data = { success: true, token: 'admin_session_token_2026' };
-            }
 
-            if (data && data.success) {
-                localStorage.setItem('ts_admin_token', data.token || 'admin_token_mock');
+        try {
+            const data = await adminLogin({
+                user_id:         userId,
+                work_email:      workEmail,
+                password:        password,
+                trust_device:    trustDevice,
+                two_factor_code: code,
+            });
+
+            if (data.success && data.access_token) {
+                // Store JWT access token for admin session
+                sessionStorage.setItem('ts_admin_access_token', data.access_token);
+                if (data.refresh_token) {
+                    localStorage.setItem('ts_admin_refresh_token', data.refresh_token);
+                }
                 localStorage.setItem('ts_admin_email', workEmail);
                 window.location.href = '/admin/dashboard#admin-dashboard';
+            } else {
+                setErrorMsg('Verification failed. Please try again.');
             }
         } catch (err) {
-            setErrorMsg(err.message || 'Verification failed. Please check 2FA code.');
+            setErrorMsg(err.message || 'Invalid 2FA code. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -194,7 +209,7 @@ const AdminLoginScreen = () => {
                                     </div>
                                 </div>
 
-                                {/* Extras Options Row */}
+                                {/* Options Row */}
                                 <div className="admin-extras-row">
                                     <label className="admin-checkbox-label">
                                         <input
@@ -208,9 +223,8 @@ const AdminLoginScreen = () => {
                                     <a href="#admin-forgot" className="admin-forgot-link">Forgot?</a>
                                 </div>
 
-                                {/* Continue Button */}
-                                <button type="submit" className="admin-submit-btn">
-                                    Continue <span className="admin-btn-arrow">→</span>
+                                <button type="submit" className="admin-submit-btn" disabled={loading}>
+                                    {loading ? 'Checking...' : 'Continue'} <span className="admin-btn-arrow">→</span>
                                 </button>
 
                                 {/* SSO & Passkey Options */}
@@ -236,7 +250,7 @@ const AdminLoginScreen = () => {
                         <>
                             {/* STEP 2: TWO-FACTOR CODE (2FA) */}
                             <h1 className="admin-card-title">Two-factor code</h1>
-                            <p className="admin-card-subtitle">Enter the 6-digit code from your authenticator app.</p>
+                            <p className="admin-card-subtitle">Enter the 6-digit code sent to your registered email.</p>
 
                             <form className="admin-login-form" onSubmit={handleTwoFactorSubmit}>
                                 {errorMsg && <div className="admin-error-box">{errorMsg}</div>}
@@ -263,7 +277,7 @@ const AdminLoginScreen = () => {
                                 </button>
 
                                 <div className="admin-back-wrapper">
-                                    <button type="button" className="admin-back-btn" onClick={() => setStep(1)}>
+                                    <button type="button" className="admin-back-btn" onClick={() => { setStep(1); setErrorMsg(''); }}>
                                         ← Back
                                     </button>
                                 </div>
@@ -272,7 +286,7 @@ const AdminLoginScreen = () => {
                     )}
                 </div>
 
-                {/* Footer Micro Text */}
+                {/* Footer */}
                 <div className="admin-footer-meta">
                     <span className="admin-meta-item">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: 4 }}>
@@ -291,4 +305,3 @@ const AdminLoginScreen = () => {
 };
 
 export default AdminLoginScreen;
-

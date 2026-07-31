@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { verifyOtp, resendOtp } from '../lib/api';
+import { saveTokens, clearTokens } from '../lib/auth';
 import './VerifyOtpScreen.css';
 
 const VerifyOtpScreen = () => {
@@ -10,8 +11,9 @@ const VerifyOtpScreen = () => {
     const [successMsg, setSuccessMsg] = useState('');
     const inputRefs = useRef([]);
 
-    const userId = localStorage.getItem('ts_user_id');
-    const purpose = localStorage.getItem('ts_otp_purpose') || 'signup';
+    const userId    = localStorage.getItem('ts_user_id');
+    const purpose   = localStorage.getItem('ts_otp_purpose') || 'signup';
+    const rememberMe = localStorage.getItem('ts_remember_me') === '1';
 
     useEffect(() => {
         inputRefs.current[0]?.focus();
@@ -53,17 +55,6 @@ const VerifyOtpScreen = () => {
     };
 
     const handleVerify = async () => {
-        // ── BYPASS MODE: accept any OTP immediately ──────────────
-        if (localStorage.getItem('ts_bypass_mode') === '1') {
-            setSuccessMsg('OTP verified successfully!');
-            setLoading(false);
-            setTimeout(() => {
-                window.location.hash = '#identity-verification';
-            }, 700);
-            return;
-        }
-        // ─────────────────────────────────────────────────────────
-
         const otpCode = otp.join('');
         if (otpCode.length !== 6) {
             setErrorMsg('Please enter all 6 digits of the OTP.');
@@ -79,17 +70,32 @@ const VerifyOtpScreen = () => {
 
         try {
             const data = await verifyOtp({
-                user_id: parseInt(userId),
-                otp_code: otpCode,
-                purpose: purpose
+                user_id:    parseInt(userId),
+                otp_code:   otpCode,
+                purpose:    purpose,
+                remember_me: rememberMe,
             });
 
             if (data.success) {
                 setSuccessMsg('OTP verified successfully!');
-                setTimeout(() => {
-                    // Navigate to identity verification or student dashboard
-                    window.location.hash = '#identity-verification';
-                }, 1000);
+
+                if (purpose === 'login' && data.access_token && data.refresh_token) {
+                    // ── Save JWT tokens ──────────────────────────────
+                    saveTokens(data.access_token, data.refresh_token);
+                    // Clean up temp login keys
+                    localStorage.removeItem('ts_user_id');
+                    localStorage.removeItem('ts_otp_purpose');
+                    localStorage.removeItem('ts_remember_me');
+
+                    setTimeout(() => {
+                        window.location.hash = '#student-dashboard';
+                    }, 700);
+                } else {
+                    // signup — go to identity verification
+                    setTimeout(() => {
+                        window.location.hash = '#identity-verification';
+                    }, 700);
+                }
             }
         } catch (err) {
             setErrorMsg(err.message || 'OTP verification failed. Please try again.');
