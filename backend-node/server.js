@@ -17,10 +17,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // CORS — allow React frontend to call this API
+const allowedOrigins = process.env.FRONTEND_URL 
+    ? process.env.FRONTEND_URL.split(',') 
+    : ['https://truescholar.atlantechglobal.com'];
+
 app.use(cors({
-    origin: [
-        process.env.FRONTEND_URL || 'https://truescholar.atlantechglobal.com',
-    ],
+    origin: allowedOrigins,
     methods:        ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials:    true,
